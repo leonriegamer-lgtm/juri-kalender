@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juri-Kalender - Familienplanung</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">🌳</span>
+          <div>
+            <h1>Juri-Kalender</h1>
+            <p class="subtitle">Gemeinsam für Juri & Zita da sein</p>
+          </div>
+        </div>
+        <div class="header-info">
+          <div class="info-badge">
+            <span>🍼</span> Mila kommt am <strong>07.05.2026</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Info Banner -->
+    <div class="info-banner">
+      <p>
+        <strong>Hintergrund:</strong> Zita bekommt Anfang Mai Baby Mila. Jakob hat sich die Achillessehne gerissen
+        und kann sich 6 Wochen lang kaum bewegen. Juri (2 Jahre) braucht unsere Unterstützung!
+        Am besten sind <strong>Outdoor-Aktivitäten</strong> wie Spielplatz, Spaziergang, Park oder Garten. 🌞
+      </p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Sidebar: New Entry Form -->
+      <aside class="sidebar">
+        <div class="card form-card">
+          <h2>📝 Neuer Eintrag</h2>
+          <form id="entryForm">
+            <div class="form-group">
+              <label for="person">Wer?</label>
+              <select id="person" required>
+                <option value="">Bitte wählen...</option>
+                <option value="Leon">Leon 💪</option>
+                <option value="Anni">Anni 🌸</option>
+                <option value="Ruben">Ruben 🎸</option>
+                <option value="Falcao">Falcao ⚡</option>
+                <option value="Heike">Heike (Mama) 💜</option>
+                <option value="Victor">Victor 🏔️</option>
+                <option value="Maria">Maria 🌺</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="date">Wann?</label>
+              <input type="date" id="date" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="timeStart">Von</label>
+                <input type="time" id="timeStart">
+              </div>
+              <div class="form-group">
+                <label for="timeEnd">Bis</label>
+                <input type="time" id="timeEnd">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="activity">Was macht ihr?</label>
+              <select id="activity" required>
+                <option value="">Bitte wählen...</option>
+                <option value="🛝 Spielplatz">🛝 Spielplatz</option>
+                <option value="🚶 Spaziergang">🚶 Spaziergang</option>
+                <option value="🌳 Park / Garten">🌳 Park / Garten</option>
+                <option value="🦆 Enten füttern">🦆 Enten füttern</option>
+                <option value="🚲 Laufrad fahren">🚲 Laufrad fahren</option>
+                <option value="⚽ Ballspielen">⚽ Ballspielen</option>
+                <option value="🏊 Planschbecken">🏊 Planschbecken</option>
+                <option value="🎨 Basteln / Malen">🎨 Basteln / Malen</option>
+                <option value="📚 Vorlesen / Spielen drinnen">📚 Vorlesen / Spielen drinnen</option>
+                <option value="🍳 Kochen / Backen">🍳 Kochen / Backen</option>
+                <option value="🐾 Tiere besuchen">🐾 Tiere besuchen</option>
+                <option value="other">✏️ Eigene Aktivität...</option>
+              </select>
+              <input type="text" id="activityCustom" class="hidden" placeholder="Eigene Aktivität eingeben...">
+            </div>
+            <div class="form-group">
+              <label for="notes">Notizen (optional)</label>
+              <textarea id="notes" rows="2" placeholder="z.B. Ich bringe Snacks mit..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">✨ Eintrag erstellen</button>
+          </form>
+        </div>
+
+        <!-- Legend -->
+        <div class="card legend-card">
+          <h3>👨‍👩‍👧‍👦 Familie</h3>
+          <div class="legend-items">
+            <div class="legend-item"><span class="legend-dot" style="background: #4A90D9;"></span> Leon</div>
+            <div class="legend-item"><span class="legend-dot" style="background: #E88DAE;"></span> Anni</div>
+            <div class="legend-item"><span class="legend-dot" style="background: #F5A623;"></span> Ruben</div>
+            <div class="legend-item"><span class="legend-dot" style="background: #7B61FF;"></span> Falcao</div>
+            <div class="legend-item"><span class="legend-dot" style="background: #50C878;"></span> Heike</div>
+            <div class="legend-item"><span class="legend-dot" style="background: #CD853F;"></span> Victor</div>
+            <div class="legend-item"><span class="legend-dot" style="background: #DC4C64;"></span> Maria</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Calendar View -->
+      <section class="calendar-section">
+        <div class="calendar-header">
+          <button class="btn-nav" id="prevMonth">‹</button>
+          <h2 id="currentMonth"></h2>
+          <button class="btn-nav" id="nextMonth">›</button>
+          <button class="btn-today" id="todayBtn">Heute</button>
+        </div>
+        <div class="calendar-grid">
+          <div class="calendar-weekdays">
+            <div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div>
+          </div>
+          <div class="calendar-days" id="calendarDays"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Upcoming entries -->
+    <section class="upcoming-section">
+      <h2>📅 Nächste Termine</h2>
+      <div id="upcomingEntries" class="upcoming-list"></div>
+    </section>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay hidden" id="modalOverlay">
+      <div class="modal" id="dayModal">
+        <div class="modal-header">
+          <h2 id="modalDate"></h2>
+          <button class="modal-close" id="modalClose">&times;</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
